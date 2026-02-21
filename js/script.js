@@ -1,13 +1,14 @@
-let pieces
+let pieces = []
 let gameActive = true
-let piecesOrder = [];
-for (let i = 1; i < 3 * 3; i++) {
-    piecesOrder.push(i);
-}
-console.log(piecesOrder)
+let piecesOrder = [1, 2, 3, 4, 5, 6, 7, 8]
+const ROWS = 3
+const COLS = 3
 
-// Appel de la fonction pour créer le puzzle avec une image spécifique et une grille 3x3
-createPuzzlePieces('images/heart.jpg', 3, 3);
+function startPuzzle(imagePath) {
+    gameActive = true
+    createPuzzlePieces(imagePath, ROWS, COLS)
+}
+window.startPuzzle = startPuzzle
 
 document.addEventListener('keydown', (e) => 
     {
@@ -44,8 +45,9 @@ function shuffleArray(array) {
 
 // Fonction pour diviser l'image en pièces
 function createPuzzlePieces(imagePath, rows, columns) {
-    const puzzleContainer = document.getElementById('puzzle-container');
-    pieces = [];
+    const puzzleContainer = document.getElementById('puzzle-container')
+    puzzleContainer.innerHTML = ''
+    pieces = []
 
     for (let i = 0; i < rows * columns; i++) {
         const piece = document.createElement('div');
@@ -79,32 +81,33 @@ function createPuzzlePieces(imagePath, rows, columns) {
 }
 
 
-//Diriger la la forme principal
-function moveManagerPiece(columns) {
-    const managerPieceIndex = pieces.findIndex(piece => piece.id === 'manager');
-    console.log(managerPieceIndex)
-    // Vérifiez si le mouvement est valide
-    const targetIndex = managerPieceIndex + columns;
-    if (targetIndex >= 0 && targetIndex < pieces.length) {
-        // Échangez les positions des pièces
-        [pieces[managerPieceIndex], pieces[targetIndex]] = [pieces[targetIndex], pieces[managerPieceIndex]];
+// Diriger la case vide (mouvement valide : cases adjacentes uniquement)
+function moveManagerPiece(offset) {
+    if (!pieces || pieces.length === 0) return
+    const managerIndex = pieces.findIndex(piece => piece.id === 'manager')
+    if (managerIndex === -1) return
 
-        // Mettez à jour l'affichage
-        updatePuzzleDisplay();
-    }else{
-        console.log("not valid")
-    }
+    const targetIndex = managerIndex + offset
+    if (targetIndex < 0 || targetIndex >= pieces.length) return
+
+    const managerCol = managerIndex % COLS
+    const managerRow = Math.floor(managerIndex / COLS)
+    const targetCol = targetIndex % COLS
+    const targetRow = Math.floor(targetIndex / COLS)
+
+    // Vérifier que la case cible est adjacente (même ligne ou même colonne, distance 1)
+    const isAdjacent = (Math.abs(managerCol - targetCol) === 1 && managerRow === targetRow) ||
+                      (Math.abs(managerRow - targetRow) === 1 && managerCol === targetCol)
+    if (!isAdjacent) return
+
+    [pieces[managerIndex], pieces[targetIndex]] = [pieces[targetIndex], pieces[managerIndex]]
+    updatePuzzleDisplay()
 }
 
-// Fonction pour mettre à jour l'affichage du puzzle
 function updatePuzzleDisplay() {
-    const puzzleContainer = document.getElementById('puzzle-container');
-    puzzleContainer.innerHTML = ''; // Effacez le contenu actuel
-    
-    pieces.forEach(piece => {
-        console.log(piece.id)
-        puzzleContainer.appendChild(piece);
-    });
+    const puzzleContainer = document.getElementById('puzzle-container')
+    puzzleContainer.innerHTML = ''
+    pieces.forEach(piece => puzzleContainer.appendChild(piece))
 }
 
 function checkForWin() {
@@ -116,13 +119,17 @@ function checkForWin() {
     
     // Comparez la disposition actuelle avec la disposition correcte
     if (arraysAreEqual(currentOrder, piecesOrder)) {
-        console.log('Félicitations, vous avez gagné !');
-        gameActive =false;
-        // Ajoutez ici le code à exécuter lorsque le joueur gagne
-    }else{
-        console.log("Le tableau n'est pas complet ", currentOrder)
-
+        gameActive = false
+        showWinMessage()
     }
+}
+
+function showWinMessage() {
+    const container = document.getElementById('puzzle-container')
+    const msg = document.createElement('div')
+    msg.className = 'win-message'
+    msg.textContent = 'Félicitations, vous avez gagné !'
+    container.appendChild(msg)
 }
 
 // Fonction pour vérifier si deux tableaux sont égaux

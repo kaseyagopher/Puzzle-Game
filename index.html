@@ -1,19 +1,23 @@
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Puzzle</title>
+    <title>Puzzle — Jeu de taquin</title>
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/carousel.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
+    <h1 class="title">Puzzle</h1>
+    <p class="subtitle">Choisissez une image puis reconstituez le puzzle</p>
+
     <div id="carousel" class="carousel">
 
-        <div id='iten_1' class="hideLeft">
+        <div id='item_1' class="hideLeft">
          <img src="images/heart.jpg">
        </div>
  
@@ -46,7 +50,7 @@
        </div>
  
      </div>
-     <div class="buttons" id="">
+     <div class="buttons" id="buttons">
     	<button class="button-82-pushable" role="button" id="prev"><span class="button-82-shadow"></span><span class="button-82-edge"></span><span class="button-82-front text">Previous</span></button>
 
 
@@ -54,12 +58,11 @@
     </div>
 
     <div class="main">
+        <p class="instructions">Utilisez les flèches du clavier pour déplacer la case grise</p>
         <div id="puzzle-container"></div>
     </div>
 
-    <br>
-
-    <button id="start">COMMENCER LE JEU </button>
+    <button id="start">COMMENCER LE JEU</button>
 
     <script src="js/script.js" defer></script>
     <script src="js/game_control.js"></script>

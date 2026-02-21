@@ -99,15 +99,14 @@ const $$ = str => document.querySelectorAll(str);
             return els;
         },
         keypress: function(e) {
+            if ($('#carousel').style.display === 'none') return;
             switch (e.which) {
                 case 37: // left
                     app.carousel.move('prev');
                     break;
-
                 case 39: // right
                     app.carousel.move('next');
                     break;
-
                 default:
                     return;
             }
@@ -161,7 +160,7 @@ const $$ = str => document.querySelectorAll(str);
             $("#carousel").addEventListener("mousedown", app.carousel.doDown);
             $("#carousel").addEventListener("touchstart", app.carousel.doDown);
             $("#carousel").addEventListener("mouseup", app.carousel.doUp);
-            $("#carousel").addEventListener("touchend", app.carousel.doup);
+            $("#carousel").addEventListener("touchend", app.carousel.doUp);
 
             app.carousel.reorder();
             $('#prev').addEventListener("click", app.carousel.previous);

@@ -1,15 +1,14 @@
-/*www.bytewebster.com*/
-/*www.bytewebster.com*/
-/*www.bytewebster.com*/
-html, body, main {
+html {
     width: 100%;
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #8EC5FC;
-  background-image: linear-gradient(62deg, #8EC5FC 0%, #E0C3FC 100%);
-  
-  }
+}
+
+body {
+    background: linear-gradient(160deg, #e8f4f8 0%, #f5e6f0 50%, #f0e8f5 100%);
+    margin: 0;
+}
   
   #carousel {
     position: relative;
@@ -27,9 +26,9 @@ html, body, main {
   #carousel div img {
     width: 400px;
     transition: width 400ms;
-     -webkit-user-drag: none;
-     box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
-     border-radius: 10px;
+    -webkit-user-drag: none;
+    box-shadow: 0 20px 40px rgba(45, 42, 50, 0.15);
+    border-radius: 12px;
   }
   #carousel div.hideLeft {
     left: 0%;
@@ -137,10 +136,9 @@ html, body, main {
     border-radius: 12px;
     background: linear-gradient(
       to left,
-      hsl(340deg 100% 16%) 0%,
-      hsl(340deg 100% 32%) 8%,
-      hsl(340deg 100% 32%) 92%,
-      hsl(340deg 100% 16%) 100%
+      #c94a3b 0%,
+      #e85d4c 50%,
+      #e85d4c 100%
     );
   }
   
@@ -150,8 +148,10 @@ html, body, main {
     padding: 12px 27px;
     border-radius: 12px;
     font-size: 1.1rem;
+    font-family: 'Outfit', -apple-system, sans-serif;
+    font-weight: 600;
     color: white;
-    background: hsl(345deg 100% 47%);
+    background: linear-gradient(135deg, #e85d4c 0%, #c94a3b 100%);
     will-change: transform;
     transform: translateY(-4px);
     transition:
